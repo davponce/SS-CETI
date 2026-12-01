@@ -1,0 +1,306 @@
+:root {
+    --oscuro: #0e0c1c;
+    --oscuro-2: #1f2835;
+    --azulc: #253b5c;
+    --azul-hover: #3f85ef6c;
+    --blanco: hsl(0, 0%, 100%);
+    --texto: #12251f;
+    --suave: #6b7774;
+    --borde: #dde2e0;
+    --fondo: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.contenedor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+/* ================= Panel izquierdo ================= */
+.izquierda {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(2rem, 5vw, 4rem);
+    color: #fff;
+    background: var(--oscuro);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Tu imagen, muy tenue, como textura de fondo */
+.imtra {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+.imtra img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.12;
+    mix-blend-mode: luminosity;
+}
+
+.marca-nombre {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.marca-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.mensaje { max-width: 440px; }
+
+.pildora {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    background: var(--oscuro-2);
+    border-radius: 999px;
+}
+
+.mensaje h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.lead {
+    margin: 0 0 2.25rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.tarjeta {
+    padding: 1.5rem 1.75rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+}
+.tarjeta-titulo { margin: 0; font-weight: 600; }
+.tarjeta-sub {
+    margin: 0.25rem 0 1.25rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.chips span {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+}
+
+.pie-izq {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+.pie-izq p { margin: 0; }
+.puntos { display: flex; align-items: center; gap: 0.4rem; }
+.puntos i {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+}
+.puntos i.activo { width: 24px; border-radius: 999px; background: var(--blanco); }
+
+/* ================= Panel derecho ================= */
+.derecha {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.barra-sup {
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--suave);
+}
+.barra-sup a { font-weight: 600; color: var(--azulc ); text-decoration: none; margin-left: 0.25rem; }
+.barra-sup a:hover { text-decoration: underline; }
+
+.formulario {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    padding: 2rem 0;
+}
+
+.sobretitulo {
+    margin: 0 0 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--azulc);
+}
+.formulario h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.subtitulo {
+    margin: 0.6rem 0 2rem;
+    font-size: 0.9rem;
+    color: var(--suave);
+}
+
+.campo { margin-bottom: 1.25rem; }
+.campo label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--texto);
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.campo input::placeholder { color: #98a29f; }
+.campo input:hover { border-color: #b9c2bf; }
+.campo input:focus {
+    outline: none;
+    border-color: var(--azulc);
+    box-shadow: 0 0 0 3px rgba(37, 92, 75, 0.18);
+}
+
+.con-boton { position: relative; }
+.con-boton input { padding-right: 5rem; }
+.mostrar {
+    position: absolute;
+    top: 50%; right: 0.75rem;
+    transform: translateY(-50%);
+    padding: 0.35rem 0.4rem;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--texto);
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.mostrar:hover { color: var(--azulc); }
+
+.fila-opciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+}
+.recordar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--suave);
+    cursor: pointer;
+}
+.recordar input { width: 16px; height: 16px; accent-color: var(--azulc); margin: 0; }
+.fila-opciones a { font-weight: 600; color: var(--azulc); text-decoration: none; }
+.fila-opciones a:hover { text-decoration: underline; }
+
+.principal {
+    width: 100%;
+    height: 50px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--azulc);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+.principal:hover { background: var(--azul-hover); }
+.principal:active { transform: translateY(1px); }
+
+.ayuda {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--suave);
+}
+.ayuda a { text-decoration: none; }
+.ayuda a:hover { color: var(--azulc); text-decoration: underline; }
+
+.pie {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--suave);
+}
+.enlaces { display: flex; gap: 1.25rem; }
+.enlaces a { text-decoration: none; }
+.enlaces a:hover { color: var(--azulc); }
+
+a:focus-visible, button:focus-visible, .recordar input:focus-visible {
+    outline: 3px solid rgba(37, 92, 75, 0.4);
+    outline-offset: 2px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 900px) {
+    .contenedor { grid-template-columns: 1fr; }
+
+    .izquierda { padding: 1.5rem; gap: 1.5rem; }
+    .marca-nombre { font-size: 1.5rem; }
+
+    /* En móvil solo se deja la marca arriba para que el login quede a la vista */
+    .mensaje, .pie-izq { display: none; }
+
+    .derecha { padding: 1.5rem; }
+}
+
+/* Mensajes del formulario */
+.error { min-height: 1.25em; margin: 0 0 0.5rem; font-size: 0.875rem; color: #d92d20; }
+.exito { min-height: 1.25em; margin: 0 0 0.5rem; font-size: 0.875rem; color: #067647; }

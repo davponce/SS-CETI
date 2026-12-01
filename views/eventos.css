@@ -1,0 +1,69 @@
+@media (min-width: 901px) {
+    .app { grid-template-columns: 250px minmax(0, 1fr); }
+}
+
+.ev-intro { margin-bottom: 1.5rem; color: var(--suave); font-size: .85rem; }
+
+/* Filtro por rol */
+.ev-filtro { display: inline-flex; gap: 2px; margin-bottom: 1.5rem; padding: 3px;
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; }
+.ev-filtro button { padding: .4rem .9rem; font-size: .8rem; font-weight: 500; color: var(--suave);
+    background: none; border: 0; border-radius: 7px; }
+.ev-filtro button:hover { color: var(--texto); }
+.ev-filtro button[aria-pressed="true"] { color: var(--blanco); background: var(--azulc); }
+.ev-sec { margin-bottom: 2rem; }
+.ev-sec-t { display: flex; align-items: center; gap: .5rem; margin-bottom: .9rem; font-size: 1.05rem; font-weight: 600; }
+.ev-n { padding: .1rem .5rem; font-size: .7rem; font-weight: 600; color: var(--azulc);
+    background: rgba(63,133,239,.14); border-radius: 999px; }
+.ev-n:empty { display: none; }
+
+.ev-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1rem; }
+.ev-vacio { grid-column: 1 / -1; padding: 1.2rem; color: var(--suave); text-align: center;
+    background: var(--fondo); border: 1px dashed var(--borde); border-radius: 14px; }
+
+/* Tarjeta de evento */
+.ev-card { display: flex; gap: 1rem; padding: 1rem; background: var(--fondo);
+    border: 1px solid var(--borde); border-radius: 14px; }
+.ev-card .thumb { width: 84px; height: 84px; flex: none; align-self: flex-start; }
+.ev-cuerpo { flex: 1; min-width: 0; }
+.ev-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+.ev-cab h3 { font-size: .95rem; font-weight: 600; }
+.ev-meta { margin-top: .35rem; font-size: .78rem; line-height: 1.55; color: var(--suave); }
+.ev-meta b { color: var(--texto); font-weight: 600; }
+.ev-card.pendiente { border-style: dashed; }
+.ev-estado { display: inline-block; margin-top: .4rem; font-size: .72rem; font-weight: 600; color: var(--suave); }
+
+/* Estrellas */
+.ev-estrellas { display: inline-flex; gap: 2px; margin-top: .5rem; }
+.ev-estrellas .ic, .ev-pick .ic { width: 18px; height: 18px; color: #c9d0ce; }
+.ev-estrellas .on .ic, .ev-pick .on .ic { fill: #f5b301; stroke: #f5b301; color: #f5b301; }
+.ev-estrellas span { display: inline-flex; }
+.ev-coment { margin-top: .35rem; font-size: .78rem; font-style: italic; color: var(--suave); }
+.ev-sin-resena { display: flex; align-items: center; gap: .6rem; margin-top: .6rem; }
+.ev-sin-resena small { font-size: .72rem; color: var(--suave); }
+.ev-sin-resena[hidden] { display: none; }
+
+/* Formulario de reseña */
+.ev-form { margin-top: .7rem; padding-top: .7rem; border-top: 1px solid var(--borde); }
+.ev-form[hidden] { display: none; }
+.ev-pick { display: flex; gap: 2px; }
+.ev-pick button { display: inline-flex; padding: 2px; background: none; border: 0; border-radius: 6px; }
+.ev-pick button:hover .ic { color: #f5b301; }
+.ev-pick .ic { width: 26px; height: 26px; }
+.ev-form textarea { display: block; width: 100%; min-height: 64px; margin-top: .6rem; padding: .55rem .65rem;
+    font: inherit; font-size: .8rem; color: var(--texto); resize: vertical;
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; }
+.ev-form textarea:focus { outline: 2px solid var(--azulc); outline-offset: 1px; }
+.ev-error { min-height: 1.1em; margin-top: .4rem; font-size: .75rem; color: #b3261e; }
+.ev-acc { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .3rem; }
+.ev-enviar { color: var(--blanco); background: var(--azulc); }
+.ev-enviar:hover { background: var(--oscuro-2); }
+.ev-acc button:disabled { opacity: .6; cursor: default; }
+
+/* Rol y acciones del proveedor */
+.ev-rol { display: inline-block; margin-right: .35rem; padding: .05rem .4rem; font-size: .66rem; font-weight: 600;
+    color: var(--suave); background: var(--fondo-app); border-radius: 4px; }
+.ev-rol.prov { color: #1f6b4a; background: rgba(31,107,74,.12); }
+.ev-prov-acc { display: flex; gap: .5rem; margin-top: .6rem; }
+.ev-prov-acc button:disabled { opacity: .6; cursor: default; }
+.ev-prov-acc .ev-enviar { border: 1px solid var(--azulc); }

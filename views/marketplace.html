@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/marketplace.css">
+    <link rel="stylesheet" href="/ceti-servicios/views/notificaciones.css">
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script>exigirSesion();</script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/ceti-servicios/views/tiempo-real.js" defer></script>
+    <script src="/ceti-servicios/views/reservar.js" defer></script>
+    <script src="/ceti-servicios/views/marketplace.js" defer></script>
+    <script src="/ceti-servicios/views/calendario.js" defer></script>
+    <script src="/ceti-servicios/views/bandeja.js" defer></script>
+    <script src="/ceti-servicios/views/notificaciones.js" defer></script>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    </defs>
+</svg>
+
+<div class="app">
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+        <div class="usuario">
+            <button type="button" class="avatar" onclick="location.href='/ceti-servicios/views/perfil.html'"></button>
+            <div>
+                <p class="usuario-nombre"></p>
+                <p class="usuario-correo"></p>
+            </div>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+            <a href="/ceti-servicios/views/marketplace.html" class="activo" aria-current="page"><svg class="ic"><use href="#i-grid"/></svg>Panel</a>
+            <a href="/ceti-servicios/views/busqueda.html"><svg class="ic"><use href="#i-cap"/></svg>Publicaciones</a>
+            <a href="/ceti-servicios/views/eventos.html"><svg class="ic"><use href="#i-calendar"/></svg>Eventos</a>
+            <a href="/ceti-servicios/views/vendedores.html"><svg class="ic"><use href="#i-users"/></svg>Vendedores</a>
+            <a href="/ceti-servicios/views/saved.html"><svg class="ic"><use href="#i-bookmark"/></svg>Guardados</a>
+        </nav>
+
+        <nav class="menu menu-pie" aria-label="Cuenta">
+            <a href="/ceti-servicios/views/preferencias.html"><svg class="ic"><use href="#i-sliders"/></svg>Preferencias</a>
+            <a href="/logout"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <!-- ============ Contenido principal ============ -->
+    <main class="principal">
+        <header class="topbar">
+            <h1>Marketplace</h1>
+            <form class="buscador" role="search" action="/ceti-servicios/views/resultados.html" method="GET">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" name="q" placeholder="Buscar servicios, vendedores, etiquetas" aria-label="Buscar">
+            </form>
+            <div class="acciones">
+                <div class="menu-wrap" id="wrap-notif">
+                    <button type="button" class="ico-btn" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-bell"/></svg></button>
+                    <span class="badge-rojo" hidden></span>
+                    <div class="drop" role="region" aria-label="Notificaciones" hidden></div>
+                </div>
+                <div class="menu-wrap" id="wrap-correo">
+                    <button type="button" class="ico-btn" aria-label="Mensajes" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-mail"/></svg></button>
+                    <span class="badge-rojo" hidden></span>
+                    <div class="drop" role="region" aria-label="Mensajes" hidden></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="servicios" aria-label="Servicios">
+            <p class="desc">Cargando servicios…</p>
+        </section>
+
+       <section class="proximos" aria-label="Próximos">
+            <div class="proximos-cab">
+                <h2>Próximos</h2>
+                <div class="rango">
+                    <span><svg class="ic"><use href="#i-calendar"/></svg> <b id="cal-rango"></b></span>
+                    <button type="button" id="cal-hoy" class="hoy-btn">Hoy</button>
+                    <button type="button" id="cal-prev" aria-label="Semana anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+                    <button type="button" id="cal-next" aria-label="Semana siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
+                </div>
+            </div>
+
+            <div class="calendario" id="calendario"></div>
+        </section>
+
+    </main>
+
+    <!-- ============ Panel derecho ============ -->
+    <aside class="lateral">
+        <section>
+            <h2>Servicio destacado</h2>
+            <article class="destacado">
+                <div class="thumb t5"></div>
+                <div class="destacado-fila"><h3>Cargando…</h3><span class="etq">…</span></div>
+                <dl>
+                    <div><dt>Tarifa</dt><dd></dd></div>
+                    <div><dt>Categoría</dt><dd></dd></div>
+                </dl>
+            </article>
+        </section>
+
+        <section>
+            <h2>Mejores opciones</h2>
+            <ul class="picks"></ul>
+        </section>
+
+        <section>
+            <h2>Bandeja de entrada</h2>
+            <div class="bandeja">
+                <div class="bandeja-cuerpo">
+                    <p class="bandeja-t">Cargando solicitudes…</p>
+                    <ul class="solicitudes" id="solicitudes"></ul>
+                    <p class="bandeja-err" id="bandeja-err" role="alert"></p>
+                </div>
+                <a href="/ceti-servicios/views/eventos.html" class="ir" aria-label="Ver eventos"><svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+        </section>
+    </aside>
+
+</div>
+</body>
+</html>

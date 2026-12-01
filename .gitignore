@@ -1,0 +1,10 @@
+node_modules
+.env
+uploads
+# Archivos comprimidos del proyecto
+*.zip
+
+# Logs y archivos del sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db

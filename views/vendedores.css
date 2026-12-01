@@ -1,0 +1,60 @@
+@media (min-width: 901px) {
+    .app { grid-template-columns: 250px minmax(0, 1fr); }
+}
+
+.vd-intro { margin-bottom: 1.25rem; color: var(--suave); font-size: .85rem; }
+
+/* Filtros */
+.vd-filtros { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.vd-campo { display: flex; align-items: center; gap: .6rem; flex: 1 1 260px; max-width: 360px; height: 42px; padding: 0 .9rem;
+    color: var(--suave); background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; }
+.vd-campo:focus-within { border-color: var(--azulc); box-shadow: 0 0 0 3px var(--azul-hover); }
+.vd-campo input { flex: 1; min-width: 0; height: 100%; font: inherit; color: var(--texto); background: none; border: 0; outline: 0; }
+.vd-filtros select { height: 42px; padding: 0 .8rem; font: inherit; color: var(--texto);
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; }
+.vd-cuenta { margin-bottom: 1rem; font-size: .8rem; color: var(--suave); }
+
+/* Rejilla de tarjetas */
+.vd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.1rem; }
+.vd-vacio { grid-column: 1 / -1; padding: 1.4rem; text-align: center; color: var(--suave);
+    background: var(--fondo); border: 1px dashed var(--borde); border-radius: 14px; }
+
+.vd-card { display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 1.4rem 1.1rem 1.2rem; background: var(--fondo);
+    border: 1px solid var(--borde); border-radius: 16px; transition: box-shadow .2s, border-color .2s; }
+.vd-card:hover { border-color: var(--azulc); box-shadow: 0 6px 20px rgba(14,12,28,.08); }
+
+/* Foto */
+.vd-foto { display: block; width: 96px; height: 96px; object-fit: cover; border-radius: 50%;
+    border: 3px solid var(--fondo); box-shadow: 0 0 0 2px var(--borde); }
+.vd-ini { display: grid; place-items: center; font-size: 1.6rem; font-weight: 600; color: var(--blanco);
+    background: linear-gradient(135deg, var(--oscuro-2), var(--azulc)); }
+.vd-card.c2 .vd-ini { background: linear-gradient(135deg, #1b2b4a, #3a5f94); }
+.vd-card.c3 .vd-ini { background: linear-gradient(135deg, #22223a, #4a4f8a); }
+.vd-card.c4 .vd-ini { background: linear-gradient(135deg, #16283a, #2f6a8a); }
+
+/* Globitos de categorías (justo debajo de la foto) */
+.vd-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin: .8rem 0 .6rem; }
+.vd-chip { padding: .22rem .65rem; font-size: .68rem; font-weight: 600; color: var(--azulc);
+    background: rgba(63,133,239,.14); border: 1px solid transparent; border-radius: 999px; }
+.vd-chip:hover { background: rgba(63,133,239,.26); }
+.vd-chip.on { color: var(--blanco); background: var(--azulc); }
+
+.vd-nombre { display: flex; align-items: center; justify-content: center; gap: .35rem; flex-wrap: wrap; font-size: 1rem; font-weight: 600; }
+.vd-ok { width: 16px; height: 16px; color: var(--azul-claro); }
+.vd-tu { padding: .05rem .4rem; font-size: .62rem; font-weight: 600; color: var(--suave); background: var(--fondo-app); border-radius: 4px; }
+.vd-carrera { margin-top: .15rem; font-size: .78rem; color: var(--suave); }
+
+/* Calificación */
+.vd-rating { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .6rem; font-size: .8rem; }
+.vd-rating b { font-weight: 700; }
+.vd-rating small { color: var(--suave); font-size: .72rem; }
+.vd-sin { margin-top: .6rem; font-size: .75rem; color: var(--suave); }
+.vd-estrellas { display: inline-flex; gap: 1px; }
+.vd-estrellas .ic { width: 16px; height: 16px; color: #c9d0ce; }
+.vd-estrellas .on .ic { fill: #f5b301; stroke: #f5b301; color: #f5b301; }
+.vd-estrellas span { display: inline-flex; }
+
+.vd-desc { margin: .7rem 0 0; font-size: .78rem; line-height: 1.45; color: var(--suave);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vd-pie { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 1rem; }

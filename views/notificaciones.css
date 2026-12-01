@@ -1,0 +1,79 @@
+.menu-wrap { position: relative; }
+.ico-btn {
+    display: grid; place-items: center; width: 40px; height: 40px;
+    color: var(--suave); background: none; border: 0; border-radius: 10px; cursor: pointer;
+}
+.ico-btn:hover, .ico-btn[aria-expanded="true"] { background: var(--fondo-app); color: var(--azulc); }
+
+.badge-rojo {
+    position: absolute; top: 1px; right: 1px;
+    display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+    font-size: 0.68rem; font-weight: 700; line-height: 1; color: #fff;
+    background: #e5322d; border: 2px solid var(--fondo); border-radius: 999px; pointer-events: none;
+}
+.badge-rojo[hidden] { display: none; }
+
+.drop {
+    position: absolute; right: 0; top: calc(100% + 10px); z-index: 30;
+    display: flex; flex-direction: column; width: min(360px, 92vw); max-height: 440px; overflow: hidden;
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(14, 12, 28, .16);
+}
+.drop[hidden] { display: none; }
+.drop-cab {
+    display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1rem;
+    font-size: 0.95rem; font-weight: 600; border-bottom: 1px solid var(--borde);
+}
+.drop-nombre { color: var(--azulc); }
+.drop-volver { padding: 0 0.3rem; font-size: 1.1rem; color: var(--azulc); background: none; border: 0; cursor: pointer; }
+.drop-lista { margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.drop-vacio { padding: 1.5rem 1rem; font-size: 0.85rem; text-align: center; color: var(--suave); }
+
+.drop-item {
+    display: flex; align-items: flex-start; gap: 0.7rem; width: 100%; padding: 0.75rem 1rem;
+    font: inherit; text-align: left; text-decoration: none; color: var(--texto);
+    background: none; border: 0; border-bottom: 1px solid var(--fondo-app); cursor: pointer;
+}
+.drop-item:hover { background: var(--fondo-app); }
+.drop-item.nuevo { background: #f1f6ff; }
+.drop-txt { display: flex; flex: 1; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.drop-txt b { font-size: 0.85rem; font-weight: 600; }
+.drop-txt small { overflow: hidden; font-size: 0.78rem; color: var(--suave); text-overflow: ellipsis; white-space: nowrap; }
+.drop-item time { flex: none; font-size: 0.7rem; color: var(--suave); }
+.punto { flex: none; width: 10px; height: 10px; margin-top: 0.3rem; background: var(--azul-claro); border-radius: 50%; }
+.punto.evento { background: #e08a00; }
+.punto.seguidor { background: #2e9d6a; }
+
+.drop-av {
+    display: grid; place-items: center; flex: none; width: 36px; height: 36px; overflow: hidden;
+    font-size: 0.8rem; font-weight: 600; color: #fff; background: var(--azulc); border-radius: 50%;
+}
+.drop-av img { width: 100%; height: 100%; object-fit: cover; }
+.drop-n {
+    flex: none; align-self: center; min-width: 18px; padding: 0 5px; font-size: 0.68rem; font-weight: 700;
+    line-height: 18px; text-align: center; color: #fff; background: #e5322d; border-radius: 999px;
+}
+
+/* Hilo de mensajes dentro del menú */
+.hilo {
+    display: flex; flex-direction: column; flex: 1; gap: 0.4rem; min-height: 180px; max-height: 260px;
+    padding: 0.8rem; overflow-y: auto; background: var(--fondo-app);
+}
+.h-msg {
+    align-self: flex-start; max-width: 80%; padding: 0.45rem 0.7rem; font-size: 0.82rem; overflow-wrap: anywhere;
+    background: var(--fondo); border: 1px solid var(--borde); border-radius: 12px;
+}
+.h-msg.h-mio { align-self: flex-end; color: #fff; background: var(--azulc); border-color: var(--azulc); }
+.h-msg time { display: block; margin-top: 0.15rem; font-size: 0.65rem; opacity: .7; }
+.h-sis { align-self: center; font-size: 0.72rem; color: var(--suave); }
+.hilo-form { display: flex; gap: 0.5rem; padding: 0.6rem; border-top: 1px solid var(--borde); }
+.hilo-form input {
+    flex: 1; min-width: 0; height: 38px; padding: 0 0.7rem; font: inherit; font-size: 0.85rem;
+    border: 1px solid var(--borde); border-radius: 8px;
+}
+.hilo-form button {
+    padding: 0 0.9rem; font: inherit; font-weight: 600; color: #fff;
+    background: var(--azulc); border: 0; border-radius: 8px; cursor: pointer;
+}
+.drop-err { margin: 0; padding: 0 0.8rem 0.5rem; font-size: 0.75rem; color: #c0332f; }
+.drop-err:empty { display: none; }

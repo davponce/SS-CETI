@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Resultados de búsqueda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/resultados.css">
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script>exigirSesion();</script>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+</svg>
+
+<!-- ============ Barra superior ============ -->
+<header class="topbar">
+    <a href="/ceti-servicios/views/marketplace.html" class="logo">S&amp;S CETI</a>
+
+    <form class="buscador" role="search" action="/ceti-servicios/views/resultados.html" method="GET">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" name="q" id="q-top" placeholder="Buscar servicios, tutores y compañeros" aria-label="Buscar">
+    </form>
+
+    <div class="topbar-der">
+        <a href="/ceti-servicios/views/saved.html" class="icono" aria-label="Favoritos"><svg class="ic"><use href="#i-heart"/></svg></a>
+        <a href="/ceti-servicios/views/perfil.html" class="avatar" aria-label="Mi cuenta"></a>
+    </div>
+</header>
+
+<main class="pagina">
+
+    <!-- ============ Resultados ============ -->
+    <div class="resultados-cab">
+        <div>
+            <h2 id="titulo-res">Resultados</h2>
+            <p class="cuenta" id="cuenta">Buscando…</p>
+        </div>
+        <div class="herramientas">
+            <a href="/ceti-servicios/views/busqueda.html" class="btn-filtro" aria-label="Filtros" title="Filtros"><svg class="ic"><use href="#i-sliders"/></svg></a>
+            <select id="orden" aria-label="Ordenar por">
+                <option value="relevancia">Ordenar por: Más recientes</option>
+                <option value="precio-asc">Ordenar por: Precio, menor a mayor</option>
+                <option value="precio-desc">Ordenar por: Precio, mayor a menor</option>
+                <option value="calificacion">Ordenar por: Mejor calificados</option>
+            </select>
+        </div>
+    </div>
+
+    <section id="personas-sec" hidden>
+    <h2 class="titulo-sec">Personas</h2>
+    <div class="personas" id="personas"></div>
+</section>
+
+<h2 class="titulo-sec" id="titulo-servicios" hidden>Servicios</h2>
+<section class="grid" id="resultados" aria-label="Resultados"></section>
+
+    <nav class="paginacion" id="paginacion" aria-label="Paginación"></nav>
+
+    <h2 class="titulo-sec">También te podría gustar</h2>
+
+    <section class="grid" id="recomendados" aria-label="Recomendados"></section>
+</main>
+
+<!-- ============ Pie de página ============ -->
+<footer class="pie">
+    <div class="pie-in">
+        <div>
+            <div class="pie-logo">
+                <span class="pie-icono"><svg class="ic"><use href="#i-plus"/></svg></span>
+                <div>
+                    <p class="pie-nombre">S&amp;S CETI</p>
+                    <p class="pie-sub">Plataforma de habilidades y servicios estudiantiles</p>
+                </div>
+            </div>
+            <p class="pie-lema">Encuentra servicios estudiantiles de confianza en el campus.</p>
+        </div>
+        <div class="pie-ayuda">
+            <p class="pie-sub">¿Necesitas ayuda?</p>
+            <p class="pie-horario">Soporte disponible por correo institucional.</p>
+            <a href="mailto:support@ceti.mx" class="contacto"><svg class="ic"><use href="#i-mail"/></svg>support@ceti.mx</a>
+        </div>
+    </div>
+</footer>
+<script src="/ceti-servicios/views/reservar.js"></script>
+<script src="/ceti-servicios/views/resultados.js"></script>
+</body>
+</html>

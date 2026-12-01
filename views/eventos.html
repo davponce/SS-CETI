@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/marketplace.css">
+    <link rel="stylesheet" href="/ceti-servicios/views/eventos.css">
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script>exigirSesion();</script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/ceti-servicios/views/tiempo-real.js" defer></script>
+    <script src="/ceti-servicios/views/eventos.js" defer></script>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    </defs>
+</svg>
+
+<div class="app">
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+        <div class="usuario">
+            <button type="button" class="avatar" onclick="location.href='/ceti-servicios/views/perfil.html'">··</button>
+            <div>
+                <p class="usuario-nombre">Cargando…</p>
+                <p class="usuario-correo"></p>
+            </div>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+            <a href="/ceti-servicios/views/marketplace.html"><svg class="ic"><use href="#i-grid"/></svg>Panel</a>
+            <a href="/ceti-servicios/views/busqueda.html"><svg class="ic"><use href="#i-cap"/></svg>Publicaciones</a>
+            <a href="/ceti-servicios/views/eventos.html" class="activo" aria-current="page"><svg class="ic"><use href="#i-calendar"/></svg>Eventos</a>
+            <a href="/ceti-servicios/views/vendedores.html"><svg class="ic"><use href="#i-users"/></svg>Vendedores</a>
+            <a href="/ceti-servicios/views/saved.html"><svg class="ic"><use href="#i-bookmark"/></svg>Guardados</a>
+        </nav>
+
+        <nav class="menu menu-pie" aria-label="Cuenta">
+            <a href="/ceti-servicios/views/preferencias.html"><svg class="ic"><use href="#i-sliders"/></svg>Preferencias</a>
+            <a href="/logout"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <!-- ============ Contenido principal ============ -->
+    <main class="principal">
+        <header class="topbar">
+            <h1>Eventos</h1>
+            <form class="buscador" role="search" action="/ceti-servicios/views/resultados.html" method="GET">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" name="q" placeholder="Buscar servicios, vendedores, etiquetas" aria-label="Buscar">
+            </form>
+        </header>
+
+      <p class="ev-intro">Tus servicios y productos: lo que has contratado o comprado, y lo que otros te han reservado a ti. Cuando ya hayan ocurrido, los clientes pueden calificarlos.</p>
+
+    <div class="ev-filtro" role="group" aria-label="Mostrar eventos">
+        <button type="button" data-rol="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-rol="cliente" aria-pressed="false">Como cliente</button>
+        <button type="button" data-rol="proveedor" aria-pressed="false">Como proveedor</button>
+    </div>
+
+        <section id="sec-pendientes" class="ev-sec" hidden>
+            <h2 class="ev-sec-t">Por confirmar <span class="ev-n" id="n-pendientes"></span></h2>
+            <div class="ev-lista" id="lista-pendientes"></div>
+        </section>
+
+        <section class="ev-sec" aria-label="Próximos">
+            <h2 class="ev-sec-t">Próximos <span class="ev-n" id="n-proximos"></span></h2>
+            <div class="ev-lista" id="lista-proximos"><p class="ev-vacio">Cargando…</p></div>
+        </section>
+
+        <section class="ev-sec" aria-label="Pasados">
+            <h2 class="ev-sec-t">Pasados <span class="ev-n" id="n-pasados"></span></h2>
+            <div class="ev-lista" id="lista-pasados"></div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

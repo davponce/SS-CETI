@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Guardados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/marketplace.css">
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script>exigirSesion();</script>
+    <script src="/ceti-servicios/views/reservar.js" defer></script>
+    <script src="/ceti-servicios/views/saved.js" defer></script>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+    </defs>
+</svg>
+
+<div class="app">
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+        <div class="usuario">
+            <button type="button" class="avatar" onclick="location.href='/ceti-servicios/views/perfil.html'"></button>
+            <div>
+                <p class="usuario-nombre"></p>
+                <p class="usuario-correo"></p>
+            </div>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+            <a href="/ceti-servicios/views/marketplace.html"><svg class="ic"><use href="#i-grid"/></svg>Panel</a>
+            <a href="/ceti-servicios/views/busqueda.html"><svg class="ic"><use href="#i-cap"/></svg>Publicaciones</a>
+            <a href="/ceti-servicios/views/eventos.html"><svg class="ic"><use href="#i-calendar"/></svg>Eventos</a>
+            <a href="/ceti-servicios/views/vendedores.html"><svg class="ic"><use href="#i-users"/></svg>Vendedores</a>
+            <a href="/ceti-servicios/views/saved.html" class="activo" aria-current="page"><svg class="ic"><use href="#i-bookmark"/></svg>Guardados</a>
+        </nav>
+
+        <nav class="menu menu-pie" aria-label="Cuenta">
+            <a href="/ceti-servicios/views/preferencias.html"><svg class="ic"><use href="#i-sliders"/></svg>Preferencias</a>
+            <a href="/logout"><svg class="ic"><use href="#i-logout"/></svg>Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <!-- ============ Contenido principal ============ -->
+    <main class="principal">
+        <header class="topbar">
+            <h1>Guardados</h1>
+        </header>
+
+        <p class="desc" id="cuenta" aria-live="polite">Cargando…</p>
+
+        <section class="servicios" id="guardados" aria-label="Publicaciones guardadas"></section>
+    </main>
+</div>
+
+</body>
+</html>

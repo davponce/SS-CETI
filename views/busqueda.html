@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Buscar servicios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/busqueda.css">
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script>exigirSesion();</script>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    </defs>
+</svg>
+
+<div class="app">
+
+    <!-- ============ Sidebar de íconos ============ -->
+    <aside class="sidebar">
+        <a href="/ceti-servicios/views/marketplace.html" class="logo" aria-label="S&S CETI, ir al panel">S&amp;S</a>
+
+        <nav class="menu" aria-label="Principal">
+            <a href="/ceti-servicios/views/marketplace.html" aria-label="Panel" title="Panel"><svg class="ic"><use href="#i-grid"/></svg></a>
+            <a href="/ceti-servicios/views/busqueda.html" aria-label="Publicaciones" title="Publicaciones"><svg class="ic"><use href="#i-cap"/></svg></a>
+            <a href="/ceti-servicios/views/eventos.html" aria-label="Eventos" title="Eventos"><svg class="ic"><use href="#i-calendar"/></svg></a>
+            <a href="/ceti-servicios/views/vendedores.html" aria-label="Vendedores" title="Vendedores"><svg class="ic"><use href="#i-users"/></svg></a>
+            <a href="/ceti-servicios/views/saved.html" aria-label="Guardados" title="Guardados"><svg class="ic"><use href="#i-bookmark"/></svg></a>
+        </nav>
+
+        <nav class="menu menu-pie" aria-label="Cuenta">
+            <a href="/ceti-servicios/views/preferencias.html" aria-label="Preferencias" title="Preferencias"><svg class="ic"><use href="#i-sliders"/></svg></a>
+            <a href="/logout" aria-label="Cerrar sesión" title="Cerrar sesión"><svg class="ic"><use href="#i-logout"/></svg></a>
+        </nav>
+    </aside>
+
+    <!-- ============ Contenido ============ -->
+    <main class="principal">
+        <h1>Encuentra servicios del campus</h1>
+
+        <form action="/ceti-servicios/views/resultados.html" method="GET" role="search">
+
+            <div class="buscador">
+                <label class="buscador-campo">
+                    <svg class="ic"><use href="#i-search"/></svg>
+                    <input type="search" name="q" placeholder="Busca servicios, personas o publicaciones" aria-label="Buscar">
+                </label>
+                <button type="submit" class="btn">Buscar</button>
+            </div>
+
+            <section class="bloque">
+                <h2>Explorar por categoría</h2>
+                <div class="chips" id="chips-categorias"></div>
+            </section>
+
+            <section class="bloque">
+                <h2>Categorías</h2>
+                <div class="opciones" id="opciones-categorias"><span class="vacio">Cargando…</span></div>
+            </section>
+
+            <div class="bloque bloque-doble">
+                <fieldset class="estrellas">
+                    <legend>Calificación</legend>
+                    <div class="estrellas-fila">
+                        <input type="radio" id="r5" name="rating" value="5"><label for="r5" title="5 estrellas"><svg class="ic"><use href="#i-star"/></svg><span class="sr">5 estrellas</span></label>
+                        <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="4 estrellas"><svg class="ic"><use href="#i-star"/></svg><span class="sr">4 estrellas</span></label>
+                        <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="3 estrellas"><svg class="ic"><use href="#i-star"/></svg><span class="sr">3 estrellas</span></label>
+                        <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="2 estrellas"><svg class="ic"><use href="#i-star"/></svg><span class="sr">2 estrellas</span></label>
+                        <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="1 estrella"><svg class="ic"><use href="#i-star"/></svg><span class="sr">1 estrella</span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Vendedor</legend>
+                    <div class="opciones">
+                        <label><input type="checkbox" name="vendedor" value="verificado"> Verificado</label>
+                        <label><input type="checkbox" name="vendedor" value="top"> Mejor calificado (4★ o más)</label>
+                    </div>
+                </fieldset>
+            </div>
+        </form>
+
+        <section class="bloque">
+            <h2>Recomendado para ti</h2>
+            <div class="tarjetas" id="recomendados"></div>
+        </section>
+    </main>
+</div>
+
+<script src="/ceti-servicios/views/busqueda.js"></script>
+</body>
+</html> 

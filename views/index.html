@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Iniciar sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/index.css">
+    <style>
+        /* Mensaje de error del login (muévelo a index.css si prefieres) */
+        .error {
+            min-height: 1.25em;
+            margin: 0 0 .5rem;
+            font-size: .875rem;
+            color: #d92d20;
+        }
+    </style>
+</head>
+<body>
+    <main class="contenedor">
+
+        <!-- Panel izquierdo -->
+        <section class="mitad izquierda">
+            <div class="imtra" aria-hidden="true">
+                <img src="/ceti-servicios/img/trabajo2.png" alt="">
+            </div>
+
+            <header class="marca">
+                <p class="marca-nombre">S&amp;S CETI</p>
+                <p class="marca-sub">Plataforma de habilidades y servicios estudiantiles</p>
+            </header>
+
+            <div class="mensaje">
+                <span class="pildora">Ofrece tus habilidades al servicio de los demás</span>
+                <h1>Lo que sabes hacer empieza con un paso.</h1>
+                <p class="lead">Conecta con servicios y oportunidades dentro del CETI y sigue desarrollando tus habilidades.</p>
+
+                <div class="tarjeta">
+                    <p class="tarjeta-titulo">Conecta con nosotros.</p>
+                    <div class="chips">
+                        <span>Servicios verificados</span>
+                        <span>Oportunidades para ti</span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="pie-izq">
+                <p>No estamos asociados a la dirección del CETI.</p>
+                <div class="puntos" aria-hidden="true"><i class="activo"></i><i></i><i></i></div>
+            </footer>
+        </section>
+
+        <!-- Panel derecho -->
+        <section class="mitad derecha">
+            <nav class="barra-sup">
+                <a href="/registro">Regístrate</a>
+            </nav>
+
+            <form id="login" action="/login" method="POST" class="formulario" novalidate>
+                <h2>Bienvenido</h2>
+                <p class="subtitulo">Accede a tu cuenta</p>
+
+                <div class="campo">
+                    <label for="username">Correo</label>
+                    <input type="email" id="username" name="username"
+                           placeholder="aRegistro@ceti.mx" autocomplete="username" required>
+                </div>
+
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+                    <div class="con-boton">
+                        <input type="password" id="password" name="password"
+                               placeholder="Introduce tu contraseña" autocomplete="current-password" required>
+                        <button type="button" class="mostrar" id="mostrar"
+                                aria-controls="password" aria-pressed="false">Mostrar</button>
+                    </div>
+                </div>
+
+                <p id="exito" class="exito" role="status" aria-live="polite"></p>
+                <p id="error" class="error" role="alert" aria-live="polite"></p>
+
+                <button type="submit" class="principal">Iniciar sesión</button>
+
+                <p class="ayuda">¿No te llegó el correo de verificación? <a href="#" id="reenviar">Reenviar</a></p>
+            </form>
+
+            <footer class="pie">
+                <span>© 2026 S&amp;S CETI</span>
+                <span class="enlaces"><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></span>
+            </footer>
+        </section>
+
+    </main>
+
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script src="/ceti-servicios/views/login.js"></script>
+</body>
+</html>

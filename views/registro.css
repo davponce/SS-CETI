@@ -1,0 +1,186 @@
+:root {
+    --oscuro: #0e0c1c;
+    --oscuro-2: #1f2835;
+    --azulc: #253b5c;
+    --azul-hover: #3f85ef6c;
+    --blanco: hsl(0, 0%, 100%);
+    --texto: #12251f;
+    --suave: #6b7774;
+    --borde: #dde2e0;
+    --fondo: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ================= Barra superior ================= */
+.barra {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 64px;
+    padding: 0 clamp(1rem, 4vw, 2.5rem);
+    background: var(--azulc);
+}
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-decoration: none;
+}
+.logo:focus-visible { outline-color: #fff; }
+
+/* ================= Contenido ================= */
+.contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    flex: 1;
+    min-height: 0;
+}
+
+.registro {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 2rem;
+}
+
+.barra-sup {
+    margin: 0;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--suave);
+}
+.barra-sup a { font-weight: 600; color: var(--azulc); text-decoration: none; margin-left: 0.25rem; }
+.barra-sup a:hover { text-decoration: underline; }
+
+/* ================= Formulario (centrado) ================= */
+.formulario {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    padding: 2rem 0;
+}
+
+.formulario h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.subtitulo {
+    margin: 0.6rem 0 2rem;
+    font-size: 0.9rem;
+    color: var(--suave);
+}
+
+.campo { margin-bottom: 1.25rem; }
+.campo label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 1rem;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--texto);
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.campo input::placeholder { color: #98a29f; }
+.campo input:hover { border-color: #b9c2bf; }
+.campo input:focus {
+    outline: none;
+    border-color: var(--azulc);
+    box-shadow: 0 0 0 3px rgba(37, 59, 92, 0.18);
+}
+
+.con-boton { position: relative; }
+.con-boton input { padding-right: 5rem; }
+.mostrar {
+    position: absolute;
+    top: 50%; right: 0.75rem;
+    transform: translateY(-50%);
+    padding: 0.35rem 0.4rem;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--texto);
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.mostrar:hover { color: var(--azulc); }
+
+.error {
+    min-height: 1.25em;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: #d92d20;
+}
+.exito {
+    min-height: 1.25em;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    color: #067647;
+}
+.exito a { font-weight: 600; }
+
+.principal {
+    width: 100%;
+    height: 50px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--azulc);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+.principal:hover { background: var(--azul-hover); }
+.principal:active { transform: translateY(1px); }
+.principal:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ================= Pie ================= */
+.pie {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--suave);
+}
+.enlaces { display: flex; gap: 1.25rem; }
+.enlaces a { text-decoration: none; }
+.enlaces a:hover { color: var(--azulc); }
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid rgba(37, 59, 92, 0.4);
+    outline-offset: 2px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 600px) {
+    .registro { padding: 1rem; }
+    .formulario { padding: 1.5rem 0; }
+}

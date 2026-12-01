@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&S-CETI | Perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/perfil.css">
+    <link rel="stylesheet" href="/ceti-servicios/views/notificaciones.css">
+    <script src="/ceti-servicios/views/auth.js"></script>
+    <script>exigirSesion();</script>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/ceti-servicios/views/tiempo-real.js" defer></script>
+    <script src="/ceti-servicios/views/reservar.js" defer></script>
+    <script src="/ceti-servicios/views/perfil.js" defer></script>
+    <script src="/ceti-servicios/views/notificaciones.js" defer></script>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4-4"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/></symbol>
+        <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21 11.5-8.5 8.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></symbol>
+        <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.5 2 4 2s3-.5 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+</svg>
+
+<!-- ============ Barra superior ============ -->
+<header class="topbar">
+    <a href="/ceti-servicios/views/marketplace.html" class="logo">S&amp;S CETI</a>
+
+    <form class="buscador" role="search" action="/ceti-servicios/views/resultados.html" method="GET">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" name="q" placeholder="Buscar servicios, tutores, apuntes" aria-label="Buscar">
+    </form>
+
+    <div class="topbar-der">
+        <div class="menu-wrap" id="wrap-notif">
+            <button type="button" class="ico-btn" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-bell"/></svg></button>
+            <span class="badge-rojo" hidden></span>
+            <div class="drop" role="region" aria-label="Notificaciones" hidden></div>
+        </div>
+        <div class="menu-wrap" id="wrap-correo">
+            <button type="button" class="ico-btn" aria-label="Mensajes" aria-haspopup="true" aria-expanded="false"><svg class="ic"><use href="#i-mail"/></svg></button>
+            <span class="badge-rojo" hidden></span>
+            <div class="drop" role="region" aria-label="Mensajes" hidden></div>
+        </div>
+        <span class="verificado"><svg class="ic"><use href="#i-check"/></svg>Verificado</span>
+        <a href="/ceti-servicios/views/perfil.html" class="avatar avatar-chico" aria-label="Mi cuenta"></a>
+    </div>
+</header>
+
+<main class="pagina">
+
+    <!-- ============ Portada y cabecera de perfil ============ -->
+    <section class="cabecera">
+        <div class="portada"></div>
+
+        <div class="identidad">
+            <div class="avatar avatar-grande"></div>
+            <div class="identidad-texto">
+                <h1></h1>
+                <p></p>
+            </div>
+            <div class="identidad-acciones">
+                <button type="button" id="btn-seguir" class="btn btn-sec" aria-pressed="false" hidden>Seguir</button>
+                <button type="button" id="btn-mensaje" class="btn btn-pri" hidden>Mensaje</button>
+                <a id="btn-editar-perfil" class="btn btn-sec btn-enlace" href="/ceti-servicios/views/preferencias.html" hidden>Editar perfil</a>
+            </div>
+        </div>
+
+        <nav class="pestanas" aria-label="Secciones del perfil">
+            <a href="#publicaciones" data-tab="publicaciones" class="activa" aria-current="page">Publicaciones</a>
+            <a href="#acerca" data-tab="acerca">Acerca de</a>
+            <a href="#portafolio" data-tab="portafolio">Portafolio</a>
+            <a href="#resenas" data-tab="resenas">Reseñas</a>
+            <a href="#conexiones" data-tab="conexiones">Conexiones</a>
+        </nav>
+    </section>
+
+    <div class="columnas">
+
+        <!-- ============ Columna izquierda ============ -->
+        <aside class="izq">
+            <section class="panel">
+                <div class="panel-cab">
+                    <h2>Galería</h2>
+                    <a href="#portafolio" data-tab="portafolio" class="ver-mas" aria-label="Ver todo el portafolio"><svg class="ic"><use href="#i-right"/></svg></a>
+                </div>
+                <div id="galeria" class="galeria"></div>
+            </section>
+        </aside>
+
+        <!-- ============ Columna derecha ============ -->
+        <section class="der">
+
+            <!-- Publicaciones -->
+            <div id="tab-publicaciones" class="tab-panel">
+                <form id="form-publicar" class="publicar panel" hidden>
+                    <div class="publicar-fila">
+                        <span class="avatar avatar-chico"></span>
+                        <input type="text" name="titulo" placeholder="Título de tu servicio" aria-label="Título" maxlength="120" required>
+                    </div>
+                    <div class="publicar-fila">
+                        <input type="text" name="descripcion" placeholder="Describe tu servicio en una línea" aria-label="Descripción" maxlength="1000" required>
+                    </div>
+                    <div class="publicar-fila publicar-opciones">
+                        <select id="categoria" name="categoriaId" aria-label="Categoría" required></select>
+                        <select name="tipo" aria-label="Tipo">
+                            <option value="servicio">Servicio</option>
+                            <option value="producto">Producto</option>
+                        </select>
+                        <input type="number" name="precio" placeholder="Precio" aria-label="Precio" min="0" step="0.01" required>
+                        <select name="unidadPrecio" aria-label="Unidad de precio">
+                            <option value="hora">por hora</option>
+                            <option value="proyecto">por proyecto</option>
+                            <option value="sesion">por sesión</option>
+                            <option value="pieza">por pieza</option>
+                        </select>
+                    </div>
+
+                    <div id="previas" class="previas" hidden></div>
+                    <p id="error-publicar" class="error-publicar" role="alert"></p>
+
+                    <div class="publicar-pie">
+                        <div class="herramientas">
+                            <button type="button" id="btn-imagen" aria-label="Agregar imagen" title="Agregar imágenes (máx. 4)"><svg class="ic"><use href="#i-image"/></svg></button>
+                            <button type="button" id="btn-archivo" aria-label="Adjuntar archivo" title="Adjuntar archivos (máx. 3)"><svg class="ic"><use href="#i-clip"/></svg></button>
+                            <div class="emoji-wrap">
+                                <button type="button" id="btn-emoji" aria-label="Agregar emoji" title="Agregar emoji" aria-haspopup="true" aria-expanded="false" aria-controls="emoji-panel"><svg class="ic"><use href="#i-smile"/></svg></button>
+                                <div id="emoji-panel" class="emoji-panel" role="group" aria-label="Emojis" hidden></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-pri">Publicar</button>
+                    </div>
+
+                    <input type="file" id="in-imagen" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <input type="file" id="in-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" multiple hidden>
+                </form>
+
+                <h2 class="titulo-seccion" id="titulo-servicios">Servicios</h2>
+                <section id="lista-servicios" class="lista-servicios" aria-label="Servicios"></section>
+            </div>
+
+            <!-- Acerca de -->
+            <section id="tab-acerca" class="tab-panel panel" hidden>
+                <div class="panel-cab">
+                    <h2>Acerca de</h2>
+                    <button type="button" id="btn-editar-acerca" class="btn btn-sec btn-chico" hidden>Editar</button>
+                </div>
+                <p id="acerca-texto" class="acerca-texto"></p>
+                <form id="form-acerca" class="form-acerca" hidden>
+                    <label for="acerca-input" class="solo-lectores">Descripción sobre ti</label>
+                    <textarea id="acerca-input" rows="6" maxlength="500" placeholder="Cuéntales a los demás quién eres, qué sabes hacer y cómo te gusta trabajar."></textarea>
+                    <div class="acerca-pie">
+                        <span id="acerca-contador" class="contador">0/500</span>
+                        <div class="acerca-botones">
+                            <button type="button" id="acerca-cancelar" class="btn btn-sec">Cancelar</button>
+                            <button type="submit" class="btn btn-pri">Guardar</button>
+                        </div>
+                    </div>
+                    <p id="acerca-error" class="error-publicar" role="alert"></p>
+                </form>
+                <dl id="acerca-datos" class="datos"></dl>
+            </section>
+
+            <!-- Portafolio -->
+            <section id="tab-portafolio" class="tab-panel panel" hidden>
+                <h2>Portafolio</h2>
+                <div id="portafolio-cuerpo"></div>
+            </section>
+
+            <!-- Reseñas -->
+            <section id="tab-resenas" class="tab-panel panel" hidden>
+                <h2>Reseñas</h2>
+                <div id="resenas-cuerpo"></div>
+            </section>
+
+            <!-- Conexiones -->
+            <section id="tab-conexiones" class="tab-panel panel" hidden>
+                <h2>Conexiones</h2>
+                <div class="segmentos" role="group" aria-label="Tipo de conexión">
+                    <button type="button" class="segmento activo" data-con="seguidores" aria-pressed="true">Seguidores <span id="n-seguidores">0</span></button>
+                    <button type="button" class="segmento" data-con="siguiendo" aria-pressed="false">Siguiendo <span id="n-siguiendo">0</span></button>
+                </div>
+                <div id="conexiones-cuerpo"></div>
+            </section>
+        </section>
+    </div>
+</main>
+
+<!-- ============ Mensajes directos ============ -->
+<dialog id="dlg-chat" class="chat" aria-labelledby="chat-titulo">
+    <div class="chat-cab">
+        <span class="avatar avatar-chico" id="chat-avatar"></span>
+        <h2 id="chat-titulo"></h2>
+        <button type="button" class="icono" id="chat-cerrar" aria-label="Cerrar conversación"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="chat-msgs" class="chat-msgs" role="log" aria-live="polite"></div>
+    <p id="chat-error" class="error-publicar" role="alert"></p>
+    <form id="chat-form" class="chat-form">
+        <input type="text" id="chat-texto" maxlength="1000" placeholder="Escribe un mensaje" aria-label="Mensaje" autocomplete="off" required>
+        <button type="submit" class="btn btn-pri">Enviar</button>
+    </form>
+</dialog>
+<!-- ============ Editar publicación ============ -->
+<dialog id="dlg-editar" class="dlg" aria-labelledby="editar-titulo">
+    <form id="form-editar" class="dlg-cuerpo">
+        <div class="dlg-cab">
+            <h2 id="editar-titulo">Editar publicación</h2>
+            <button type="button" class="icono" id="editar-cerrar" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+
+        <label class="dlg-campo">Título
+            <input type="text" name="titulo" maxlength="120" required>
+        </label>
+        <label class="dlg-campo">Descripción
+            <textarea name="descripcion" rows="4" maxlength="1000" required></textarea>
+        </label>
+        <div class="dlg-fila">
+            <label class="dlg-campo">Categoría
+                <select name="categoriaId" required></select>
+            </label>
+            <label class="dlg-campo">Tipo
+                <select name="tipo">
+                    <option value="servicio">Servicio</option>
+                    <option value="producto">Producto</option>
+                </select>
+            </label>
+        </div>
+        <div class="dlg-fila">
+            <label class="dlg-campo">Precio
+                <input type="number" name="precio" min="0" step="0.01" required>
+            </label>
+            <label class="dlg-campo">Unidad de precio
+                <select name="unidadPrecio">
+                    <option value="hora">por hora</option>
+                    <option value="proyecto">por proyecto</option>
+                    <option value="sesion">por sesión</option>
+                    <option value="pieza">por pieza</option>
+                </select>
+            </label>
+        </div>
+        <p class="dlg-nota">Las imágenes y los archivos adjuntos no se modifican desde aquí.</p>
+
+        <p id="error-editar" class="error-publicar" role="alert"></p>
+        <div class="dlg-pie">
+            <button type="button" class="btn btn-sec" id="editar-cancelar">Cancelar</button>
+            <button type="submit" class="btn btn-pri">Guardar cambios</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- ============ Eliminar publicación ============ -->
+<dialog id="dlg-eliminar" class="dlg dlg-chico" aria-labelledby="eliminar-titulo">
+    <div class="dlg-cuerpo">
+        <h2 id="eliminar-titulo">¿Eliminar publicación?</h2>
+        <p id="eliminar-texto" class="dlg-nota"></p>
+        <p id="error-eliminar" class="error-publicar" role="alert"></p>
+        <div class="dlg-pie">
+            <button type="button" class="btn btn-sec" id="eliminar-cancelar">Cancelar</button>
+            <button type="button" class="btn btn-rojo" id="eliminar-confirmar">Eliminar</button>
+        </div>
+    </div>
+</dialog>
+<p id="aviso" class="aviso" role="status" hidden></p>
+
+<!-- ============ Pie de página ============ -->
+<footer class="pie">
+    <div class="pie-in">
+        <div class="pie-marca">
+            <div class="pie-logo">
+                <span class="pie-icono"><svg class="ic"><use href="#i-plus"/></svg></span>
+                <div>
+                    <p class="pie-nombre">S&amp;S CETI</p>
+                    <p class="pie-sub">Plataforma de habilidades y servicios estudiantiles</p>
+                </div>
+            </div>
+            <p class="pie-lema">Encuentra servicios estudiantiles de confianza en el campus.</p>
+        </div>
+
+        <div class="pie-ayuda">
+            <p class="pie-sub">¿Necesitas ayuda?</p>
+            <p class="pie-horario">Soporte disponible de lunes a viernes por correo institucional.</p>
+            <a href="mailto:support@ceti.mx" class="contacto"><svg class="ic"><use href="#i-mail"/></svg>support@ceti.mx</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

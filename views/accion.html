@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>S&S-CETI | Confirmar acción</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ceti-servicios/views/accion.css">
+    <script src="/ceti-servicios/views/accion.js" defer></script>
+</head>
+<body>
+    <main class="caja">
+        <p class="logo">S&amp;S CETI</p>
+        <h1 id="titulo">Verificando enlace…</h1>
+        <p class="sub" id="texto"></p>
+
+        <form id="form" hidden>
+            <div id="campos-pass" hidden>
+                <label class="campo">Nueva contraseña
+                    <input type="password" name="nueva" minlength="8" autocomplete="new-password">
+                </label>
+                <label class="campo">Confirmar contraseña
+                    <input type="password" name="confirmar" minlength="8" autocomplete="new-password">
+                </label>
+            </div>
+            <p class="msg" id="msg" role="alert"></p>
+            <button type="submit" class="boton" id="boton"></button>
+        </form>
+
+        <a href="/" class="volver" id="volver" hidden>Ir a iniciar sesión</a>
+    </main>
+</body>
+</html>
