@@ -3,7 +3,9 @@ const crypto = require('crypto');
 const path = require('path');
 const fs = require('fs');
 
-const RAIZ = path.join(__dirname, '..', 'uploads');
+const { UPLOADS_ROOT } = require('../config/uploads');
+
+const RAIZ = UPLOADS_ROOT;
 const DIR_IMAGENES = path.join(RAIZ, 'publicaciones');
 const DIR_ARCHIVOS = path.join(RAIZ, 'archivos');
 fs.mkdirSync(DIR_IMAGENES, { recursive: true });

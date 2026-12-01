@@ -7,6 +7,7 @@ const rutas = require('./routes');
 const { notFound, errorHandler } = require('./middlewares/errorHandler');
 const Conversacion = require('./models/Conversacion');
 const http = require('http');
+const { UPLOADS_ROOT } = require('./config/uploads');
 const sockets = require('./sockets');
 
 const app = express();
@@ -25,7 +26,7 @@ app.get('/registro', (req, res) => {
 });
 app.use('/ceti-servicios/views', express.static(path.join(__dirname, 'views')));
 app.use('/ceti-servicios/img', express.static(path.join(__dirname, 'img')));
-app.use('/ceti-servicios/uploads', express.static(path.join(__dirname, 'uploads'), {
+app.use('/ceti-servicios/uploads', express.static(UPLOADS_ROOT, {
   setHeaders: (res, ruta) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     // Los documentos adjuntos se descargan, no se ejecutan en el navegador

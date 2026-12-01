@@ -2,7 +2,9 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-const DIR = path.join(__dirname, '..', 'uploads', 'fotos');
+const { UPLOADS_ROOT } = require('../config/uploads');
+
+const DIR = path.join(UPLOADS_ROOT, 'fotos');
 fs.mkdirSync(DIR, { recursive: true });
 
 // La extensión sale de nuestro mapa, nunca del nombre que manda el cliente
